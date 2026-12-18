@@ -1123,6 +1123,136 @@ dialog:not(.cinema) { border-radius:21px; }
   .project summary>span:first-child {display:block;}
 }
 
+/* Normal document flow supplies the timeline. No wheel or touch interception. */
+.next-section {display:inline-flex;gap:4px;align-items:center;justify-content:center;font:500 14px/1.35 var(--sans);letter-spacing:0;white-space:nowrap;min-height:42px;pointer-events:auto;}
+.next-section .icon {width:16px;height:16px;transition:transform .24s;}
+.next-section:hover .icon {transform:translateY(3px);}
+.next-section:hover span:first-child {text-decoration:underline;text-underline-offset:4px;}
+.gallery-control .next-section {color:var(--blue);margin-right:14px;}
+.lab-links {pointer-events:auto;display:flex;align-items:center;gap:5px 22px;margin-top:16px;flex-wrap:wrap;}
+.lab-links .light-cta {margin:0;}
+.lab-links .next-section {color:#d6deeb;}
+.scene-progress,.scroll-hint {display:none;}
+#model-instruction {font-weight:500;}
+#model-instruction .scroll-hint::after {content:" ·";opacity:.8}
+.lab-copy .model-story {will-change:auto;}
+@media screen {
+  :root { --stage:calc(100vh - var(--header)); }
+  /* Keep focus on a navigation button from shifting a scroll-driven scene. */
+  .masthead {position:fixed;inset:0 0 auto;}
+  body {padding-top:var(--header);}
+  @supports (height:100svh) { :root {--stage:calc(100svh - var(--header));} }
+  #research.sweep,.lab.guided {position:relative;padding:0;overflow:visible;overflow-anchor:none;}
+  #research.sweep::after,.lab.guided::after {content:"";display:block;height:var(--run);pointer-events:none;}
+  /* A normal PageDown advances one chapter even with a fixed header. */
+  #research.sweep,.lab.guided {--run:clamp(780px,calc(var(--stage) * 1.75),2320px);}
+  #research.sweep .gallery-stage,.lab.guided .lab-stage {
+    position:sticky;top:var(--header);height:var(--stage);box-sizing:border-box;isolation:isolate;overflow:clip;
+  }
+  #research.sweep .gallery-stage {display:flex;flex-direction:column;justify-content:center;background:white;padding-block:clamp(20px,4.8svh,64px) clamp(18px,4.3svh,60px);}
+  #research.sweep .research-title {flex:0 0 auto;margin-bottom:clamp(18px,3.8svh,44px);}
+  #research.sweep #topics {
+    flex:0 1 auto;height:min(calc((100vw - 2 * var(--side)) * .526),632px);min-height:0;
+    overflow:hidden;scroll-snap-type:none;scroll-behavior:auto;touch-action:pan-y pinch-zoom;overflow-anchor:none;
+  }
+  #research.sweep #topics>article {scroll-snap-align:none;height:100%;}
+  #research.sweep #topics .feature-caption,#research.sweep #topics .feature-more {opacity:var(--caption,1);}
+  #research.sweep #topics .art {opacity:var(--art,1);}
+  #research.sweep #topics .feature-insulation .art {background:#d9eafb;}
+  #research.sweep #topics .topic {height:100%;max-height:none;aspect-ratio:auto;}
+  #research.sweep .gallery-control {flex:0 0 auto;margin-top:clamp(12px,2.7svh,27px);}
+  #research.sweep #gallery-route button {transition:color .25s,border-color .25s;}
+  #research.sweep #topics .art img {transform:scale(1.012);will-change:transform;}
+  #research.sweep .topic:hover .art img {transform:scale(1.012);}
+  #research:not(.sweep) .gallery-control {display:none;}
+  #research:not(.sweep) #topics {display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(18px,3vw,38px);overflow:visible;scroll-snap-type:none;}
+  #research:not(.sweep) #topics>article {scroll-snap-align:none;min-width:0;width:100%;}
+  #research:not(.sweep) #topics .topic {width:100%;height:auto;}
+  .lab.guided::before {display:none;}
+  .lab.guided .lab-stage {display:grid;grid-template-columns:minmax(0,1fr);align-content:center;background:radial-gradient(ellipse 49% 83% at 67% 44%,#202633 0%,#11151b 40%,#08090b 100%);}
+  .lab.guided .lab-layout {padding-block:0;}
+  .lab.guided .lab-credit {bottom:6px;max-width:31%;}
+  .lab.guided .scroll-hint {display:inline;}
+  .lab.guided .scene-progress {display:block;position:absolute;top:0;left:0;width:100%;height:2px;background:#ffffff0a;pointer-events:none;}
+  .scene-progress span {display:block;width:100%;height:100%;background:linear-gradient(90deg,#4687bc,#8bcfff);transform:scaleX(var(--p,0));transform-origin:left;}
+  .lab.guided #model-title{font-weight:680;}
+  .lab.guided .lab-label {color:#b6c0d1;}
+  .lab.guided #model-instruction {background:linear-gradient(90deg,#0c11160a,#0c1019ab);padding:5px 9px;border-radius:20px;}
+  .lab.guided #viewport {height:clamp(286px,min(46vw,calc(var(--stage) - 160px)),670px);}
+  .lab.guided #model-description {text-wrap:pretty;}
+  .lab.guided #model-title,.lab.guided #model-description {margin-bottom:15px;}
+  .lab.guided .lab-links {margin-top:4px;}
+  .lab.guided .model-story {opacity:var(--text-level,1);transform:translateY(var(--text-lift,0px));}
+  .lab.guided #survey {transition:opacity .16s;}
+}
+@media screen and (min-width:821px) and (max-height:715px) {
+  #research.sweep .gallery-stage {padding-block:clamp(16px,4svh,33px) clamp(12px,2.9svh,27px);}
+  #research.sweep .research-title {margin-bottom:clamp(14px,3.2svh,24px);}
+  #research.sweep .gallery-control {margin-top:clamp(10px,2.2svh,18px);}
+  #research.sweep .research-title h2 {font-size:clamp(33px,4vw,45px);}
+  .lab.guided #model-title {font-size:clamp(34px,4vw,49px);}
+  .lab.guided .lab-credit{bottom:2px;}
+  .lab.guided #viewport {height:clamp(286px,min(47vw,calc(var(--stage) - 143px)),560px);}
+  .lab.guided #model-description {font-size:16px;}
+}
+@media screen and (min-width:821px) and (max-width:1100px) {
+  .gallery-control .next-section {font-size:13px;margin-right:1px;}
+  .arrows {gap:9px;}
+  html:lang(en) .gallery-control .next-section {display:none;}
+  .lab-links {gap:2px 14px;}
+  .lab-links .next-section {font-size:13px;}
+  .lab-links .light-cta {font-size:14px;}
+  .lab.guided .lab-credit {max-width:34%;}
+  .lab.guided #model-instruction {bottom:1%;font-size:11px;}
+  #research.sweep #topics .topic-copy {font-size:clamp(25px,3.12vw,34px);}
+}
+@media screen and (max-width:820px) {
+  .lab.guided {--run:clamp(760px,calc(var(--stage) * 1.58),1440px);}
+  .lab.guided .lab-stage {background:radial-gradient(ellipse 76% 54% at 51% 60%,#212734 0%,#10151c 52%,#08090b 100%);}
+  .lab.guided .lab-copy {margin:0;}
+  .lab.guided .lab-credit {position:static;max-width:100%;margin-top:8px;text-align:center;}
+  .lab-links {margin-top:5px;justify-content:center;gap:2px 16px;}
+  .lab-links .next-section {font-size:13px;}
+  .lab.guided #model-title{margin:8px 0 10px;}
+  .lab.guided #model-description {margin:0 auto;}
+  .lab.guided #viewport {height:clamp(255px,min(76vw,40svh),435px);}
+  .lab.guided #model-instruction {bottom:0;right:50%;transform:translateX(50%);white-space:nowrap;font-size:11px;padding:3px 8px;}
+  .lab.guided #rig,.lab.guided #survey {height:calc(100% - 22px);}
+  .lab.guided .pose-bar {margin-top:7px;}
+  .lab.guided .lift-tools {margin-top:7px;}
+  .lab.guided #viewport::before {bottom:10%;}
+}
+@media screen and (max-width:700px) {
+  .lab-links .light-cta {font-size:14px;}
+  .lab.guided #model-title {font-size:clamp(26px,7.65vw,35px);}
+  .lab.guided #model-description {font-size:14px;line-height:1.5;min-height:4.5em;}
+  html:lang(en) .lab.guided #model-description {min-height:6em;}
+  .lab.guided #viewport {height:clamp(240px,min(87vw,42svh),388px);}
+  #research:not(.sweep) #topics .topic {aspect-ratio:1.19;}
+  #research:not(.sweep) #topics .feature-insulation .topic::before {background:linear-gradient(#e7f1fff7 0%,#e6f3ffbb 30%,transparent 54%);}
+  #research:not(.sweep) #topics .feature-contact .topic::before {background:linear-gradient(#000c 0%,#0008 25%,transparent 48%);}
+  #research:not(.sweep) #topics .feature-energy .topic::before {background:linear-gradient(#071518cc 0%,#07151887 25%,transparent 55%);}
+  #research:not(.sweep) #topics .feature-caption {top:23px;left:24px;max-width:78%;}
+  #research:not(.sweep) #topics .feature-contact .art img {object-position:49% 42%;}
+}
+@media screen and (max-width:480px) {
+  #research:not(.sweep) #topics .topic {aspect-ratio:.96;}
+  #research:not(.sweep) #topics .feature-caption {max-width:86%;top:24px;left:22px;}
+  #research:not(.sweep) #topics .topic-copy {max-width:10em;}
+  html:lang(en) #research:not(.sweep) #topics .topic-copy {max-width:12.2em;font-size:23px;}
+}
+@media screen and (max-width:374px) {
+  #research:not(.sweep) #topics .feature-caption {top:20px;left:18px;}
+  #research:not(.sweep) #topics .topic-copy,html:lang(en) #research:not(.sweep) #topics .topic-copy {font-size:21px;}
+  .lab-links {gap:10px;}
+  .lab-links .light-cta,.lab-links .next-section {font-size:12px;}
+}
+@media(prefers-reduced-motion:reduce) {
+  html {scroll-behavior:auto!important;}
+  .next-section .icon,.scene-progress span,.model-story {transition:none!important;transform:none!important;}
+}
+@media print { .gallery-stage,.lab-stage {position:static;height:auto;overflow:visible;} .next-section,.scene-progress {display:none!important;} }
+
 </style>
   <script type="application/json" id="site-data">{"profile":{"name":{"zh":"张洁龙","en":"Jielong Zhang"},"role":{"zh":"电气工程研究者","en":"Electrical Engineering Researcher"},"affiliation":{"zh":"北京交通大学 · 电气工程学院","en":"School of Electrical Engineering, Beijing Jiaotong University"},"bio":{"zh":"我研究覆冰条件下的弓网受流和高原外绝缘，\n也关注光伏与储能在牵引供电中的应用。","en":"I study how ice affects current collection and how high altitude changes insulation performance. I also explore solar power and storage for railway traction."},"about":{"zh":"我在北京交通大学从事电气化铁路研究。列车驶过结冰的接触线时，受电弓与导线之间会发生什么？同一套车顶设备从平原开上高原，绝缘性能会怎样变化？我用高速摄影、电气测量和数值模型研究这些问题，也把视野从车顶延伸到沿线的供电系统。","en":"I work on railway electrification at Beijing Jiaotong University. What happens where a pantograph meets an iced wire? How does the same roof equipment perform as a train climbs from the plains to a high plateau? I use high-speed video, electrical measurements and numerical models to study these questions, from the train roof to the power system along the line."},"email":"hv_bjtu_zjl@163.com","scholar":"https://ee.bjtu.edu.cn/","scholarLabel":"学院主页","scholarLabelEn":"School website"},"topics":[{"image":"contact","teaser":{"zh":"滑板离开导线，电流就断了吗？","en":"The strip lifts off. Does the current stop?"},"title":{"zh":"弓网受流与电弧","en":"Current collection and arcing"},"summary":{"zh":"关注接触线覆冰时，受电弓的接触状态如何变化，以及离线后电弧如何发展。","en":"How ice affects pantograph contact and how arcs develop when the strip leaves the wire."},"question":{"zh":"接触线覆冰时，弓网何时分离，电弧又会持续多久？","en":"When does the pantograph lose contact with an iced wire, and how long does the arc last?"},"body":{"zh":"我把接触力和弓网电压、电流的波形对齐，再对照高速摄影中的弧光，区分受电弓滑板离开接触线的时刻与电弧熄灭的时刻。","en":"I focus on the small region where the pantograph strip meets the wire. Aligning contact force, voltage and current traces with high-speed video helps distinguish when the strip lifts off from when the arc goes out."},"method":{"zh":"对比不同覆冰条件时，我关注接触恢复的过程，以及重复试验中燃弧时间的差异。","en":"Across icing conditions, I look at how contact is restored and how arc duration varies between repeated tests."}},{"image":"insulation","teaser":{"zh":"驶上高原，绝缘子需要多高？","en":"How tall should an insulator be at high altitude?"},"title":{"zh":"高电压与外绝缘","en":"High-voltage insulation"},"summary":{"zh":"研究海拔、空气湿度和绝缘高度对动车组车顶设备外绝缘性能的影响。","en":"How altitude, humidity and insulation height affect high-voltage equipment on train roofs."},"question":{"zh":"列车驶上高原，车顶绝缘子需要多高？","en":"How tall should a roof insulator be for a train operating at high altitude?"},"body":{"zh":"车顶空间有限。要评估绝缘子在高原上的表现，需要同时考虑海拔、绝对湿度和绝缘高度。我关注工频电压和雷电冲击电压下的闪络特性，分别比较不同试验条件。","en":"Roof space is limited. I study altitude, absolute humidity and insulation height together, comparing flashover under power-frequency voltage and lightning impulses in separate tests."},"method":{"zh":"把试验覆盖范围与模型外推范围分开，才能说清楚哪些结论有实测数据支持，哪些还需要验证。","en":"I distinguish the conditions covered by the tests from those explored by extrapolation so readers can see where further validation is needed."}},{"image":"energy","teaser":{"zh":"沿线的阳光，能给列车供多少电？","en":"How much traction power can sunlight supply?"},"title":{"zh":"新能源与牵引供电","en":"Clean energy for railways"},"summary":{"zh":"探索沿线光伏、储能与列车负荷的配合，分析不同供电方案下的能量流向。","en":"How solar generation and storage along a railway can work with changing train loads."},"question":{"zh":"光伏出力充足时，沿线的列车正好需要这些电吗？","en":"Do trains need the power when solar generation peaks?"},"body":{"zh":"光伏出力随天气变化，列车负荷则跟着运行图和牵引、制动工况走。我把两者放在同一条时间轴上，考察哪些电能可以直接用于牵引，哪些需要储存或转送。","en":"Solar output follows the weather. Train demand follows the timetable, acceleration and braking. I compare the two on a common timeline to identify when electricity can go straight to traction and when it needs storage or transfer."},"method":{"zh":"比较供电方案时，分别核算牵引用电、再生制动回馈、储能变化和线路损耗，检查能量收支是否一致。","en":"I track traction demand, regenerative braking, storage and line losses separately to check the energy balance of each supply option."}}],"papers":[{"year":2026,"type":"journal","lang":"en","title":"Altitude–Gap Coupled External Insulation Calculation Method for Roof Insulators of EMUs under Extreme High-Altitude Conditions","author":"Jielong Zhang, Mingli Wu, Ruiqian Zhang, Jixing Sun, Yujian Ding","venue":"IEEE Transactions on Dielectrics and Electrical Insulation","volume":"","issue":"","pages":"","doi":"10.1109/TDEI.2026.3738752","brief":{"zh":"从平原到海拔 4,300 米，车顶绝缘子需要留出多大的绝缘距离？","en":"How much insulation clearance does a train need as it climbs to 4,300 m?"},"detail":{"zh":"在低海拔和海拔 4,300 米的两个试验地点，研究人员对不同高度的车顶支柱复合绝缘子施加工频电压和正极性雷电冲击电压。研究把海拔、绝对湿度和绝缘高度放在一起分析，用于估算清洁、干燥条件下的闪络电压。","en":"Roof post insulators of different heights were tested at low altitude and at 4,300 m under power-frequency voltage and positive lightning impulses. The calculation combines altitude, absolute humidity and insulation height to estimate flashover voltage under clean, dry conditions."},"url":"https://ieeexplore.ieee.org/document/11717531","status":"early","note":{"zh":"","en":""},"corresponding":"no","literalFrom":""},{"year":2025,"type":"conference","lang":"en","title":"The Simulation Study on the Influence of Dust Particles Charging on the Electric Field Distribution Characteristics of Composite Insulator Surfaces","author":"Shengcheng Dong, Jielong Zhang, Yongsheng Zhang, Jiang Ling, Xudong Ma, Xiaoxu Ma, Yujian Ding","venue":"2025 IEEE 8th International Electrical and Energy Conference (CIEEC)","volume":"","issue":"","pages":"2023–2028","doi":"10.1109/CIEEC64805.2025.11116201","brief":{"zh":"沙尘颗粒携带的电荷，会怎样改变绝缘子表面的电场？","en":"How does charge on airborne dust change the electric field along an insulator?"},"detail":{"zh":"风沙中的颗粒可能携带正电荷或负电荷。这项仿真研究改变颗粒所带电荷的极性和电荷量，沿复合绝缘子表面比较电场分布，考察不同部位对带电颗粒的响应。","en":"Windblown dust can carry either positive or negative charge. The simulations vary the sign and amount of charge on the particles and compare electric field profiles along the surface of the composite insulator."},"url":"https://ieeexplore.ieee.org/document/11116201","corresponding":"yes","status":"published","note":{"zh":"","en":""},"literalFrom":""},{"year":2023,"type":"journal","lang":"zh","title":"不均匀气隙工况下轴向磁通永磁电动式磁悬浮电机的磁场与力特性分析","titleEn":"Characteristic and Magnetic Field Analysis of an Axial Flux Permanent Magnets Maglev Motor with Non-Uniform Air Gap","author":"秦伟, 马育华, 张洁龙, 吕刚","authorEn":"Qin Wei, Ma Yuhua, Zhang Jielong, Lü Gang","venue":"电工技术学报","venueEn":"Transactions of China Electrotechnical Society","volume":"38","issue":"4","pages":"889–902","doi":"10.19595/j.cnki.1000-6753.tces.212072","brief":{"zh":"当转盘发生倾斜，气隙一侧变窄、另一侧变宽，磁场和受力如何变化？","en":"What happens to the field and forces when the gap narrows on one side of a rotor?"},"detail":{"zh":"在轴向磁通磁悬浮电机中，盘面倾斜会形成不均匀气隙。研究在解析计算中考虑磁路弯曲、边缘效应和漏磁，再与三维有限元计算对照，分析气隙变化对电机受力的影响。","en":"A tilted disk creates a non-uniform air gap in an axial-flux maglev motor. The analytical model accounts for curved flux paths, fringing and leakage. Its force predictions are compared with three-dimensional finite-element calculations."},"url":"https://doi.org/10.19595/j.cnki.1000-6753.tces.212072","status":"published","note":{"zh":"","en":""},"corresponding":"no","literalFrom":""},{"year":2022,"type":"journal","lang":"zh","title":"一种可用于低真空管道的高温超导无铁心直线感应磁悬浮电机","titleEn":"Analyzing and Designing a Novel Coreless Linear Induction Maglev Motor for Low Vacuum Pipeline","author":"秦伟, 马育华, 吕刚, 李媛, 张洁龙","authorEn":"Qin Wei, Ma Yuhua, Lü Gang, Li Yuan, Zhang Jielong","venue":"电工技术学报","venueEn":"Transactions of China Electrotechnical Society","volume":"37","issue":"16","pages":"4038–4046","doi":"10.19595/j.cnki.1000-6753.tces.210413","brief":{"zh":"同一台直线感应电机，能否同时提供悬浮力和推进力？","en":"Can one linear induction motor both lift and propel a vehicle?"},"detail":{"zh":"研究面向低真空管道交通，考察高温超导无铁心绕组与导体板之间的电磁作用。通过改变绕组参数和导体板厚度，分析悬浮力和推进力，并将二维解析计算与有限元分析和样机试验进行对照。","en":"The design pairs a coreless superconducting winding with a conducting plate for transport in a low-vacuum tube. The study examines how winding parameters and plate thickness affect lift and thrust, comparing a two-dimensional analytical model with finite-element calculations and prototype tests."},"url":"https://doi.org/10.19595/j.cnki.1000-6753.tces.210413","status":"published","note":{"zh":"","en":""},"corresponding":"no","literalFrom":""},{"year":2021,"type":"conference","lang":"en","title":"Two Dimensional Analytical Modeling and Electromagnetic Force Optimization of Permanent Magnet Electrodynamic Suspension System","author":"Fuyao Wang, Jielong Zhang, Jiding Zhao, Wei Qin","venue":"2021 13th International Symposium on Linear Drives for Industry Applications (LDIA)","volume":"","issue":"","pages":"1–5","doi":"10.1109/LDIA49489.2021.9505786","url":"https://ieeexplore.ieee.org/document/9505786","brief":{"zh":"如何用二维模型优化永磁电动悬浮系统的电磁力？","en":"How can a two-dimensional model help optimize suspension forces?"},"detail":{"zh":"研究把永磁体与导体之间的电磁作用简化为二维问题。用解析模型计算电磁力，可以比较不同设计方案下的受力情况。","en":"This study represents the interaction between permanent magnets and a conductor in two dimensions. An analytical model makes it possible to compare the electromagnetic forces associated with different designs."},"literalFrom":"","status":"published","note":{"zh":"","en":""},"corresponding":"no"},{"year":2021,"type":"conference","lang":"en","title":"Investigation of Asymmetric Axial-flux Hybrid Excited Electrodynamic Wheels for Maglev Transportation","author":"Wei Qin, Ma Yuhua, Lv Gang, Wang Fuyao, Song Chengrui, Zhang Jielong","venue":"2021 IEEE Energy Conversion Congress and Exposition (ECCE)","volume":"","issue":"","pages":"3753–3758","doi":"10.1109/ECCE47101.2021.9594986","url":"https://ieeexplore.ieee.org/document/9594986","brief":{"zh":"磁悬浮交通中的电动轮，如何结合永磁和电励磁？","en":"How can an electrodynamic wheel combine permanent magnets and electrical excitation?"},"detail":{"zh":"研究对象是一种非对称轴向磁通电动轮。磁通沿轮轴方向穿过气隙，永磁体和励磁绕组共同提供磁场。论文考察了这种混合励磁结构在磁悬浮交通中的应用。","en":"The paper examines an asymmetric axial-flux wheel for maglev transport. Magnetic flux crosses the air gap along the wheel axis. Permanent magnets and field windings supply the excitation together."},"literalFrom":"2","status":"published","note":{"zh":"","en":""},"corresponding":"no"},{"year":2021,"type":"conference","lang":"en","title":"A New Traveling Magnetic Electromagnetic Halbach Array for PMSLM","author":"Wei Qin, Ma Yuhua, Zhao Jiding, Wang Fuyao, Song Chengrui, Zhang Jielong","venue":"2021 IEEE 12th Energy Conversion Congress \u0026 Exposition - Asia (ECCE-Asia)","volume":"","issue":"","pages":"537–542","doi":"10.1109/ECCE-Asia49820.2021.9479168","url":"https://ieeexplore.ieee.org/document/9479168","brief":{"zh":"直线电机里，怎样让磁场沿着轨道移动？","en":"How can a magnetic field travel along a linear motor?"},"detail":{"zh":"论文研究用于永磁同步直线电机的电磁式 Halbach 阵列。按特定方向排列磁场，可以使磁场集中在阵列一侧。这里关注的是怎样让这样的磁场沿直线移动。","en":"This work studies an electromagnetic Halbach array for a permanent-magnet synchronous linear motor. The arrangement concentrates the field on one side of the array. The question is how to make that field travel along the motor."},"literalFrom":"2","status":"published","note":{"zh":"","en":""},"corresponding":"no"},{"year":2026,"type":"journal","lang":"en","title":"Gap Discharge and Streamer Evolution Characteristics at 2500 m Altitude: An Experimental and Mechanistic Investigation under Coupled Temperature and Humidity Conditions","author":"Ruiqian Zhang, Yujian Ding, Delong Liu, Xiaoxu Ma, Jielong Zhang, Xiuyuan Yao, Ling Jiang, Shaobing Yang","venue":"High Voltage","volume":"","issue":"","pages":"","doi":"","url":"","brief":{"zh":"","en":""},"detail":{"zh":"","en":""},"status":"accepted","note":{"zh":"2026 年 8 月 25 日录用","en":"Accepted 25 August 2026"},"corresponding":"no","literalFrom":""},{"year":2026,"type":"conference","lang":"en","title":"External Insulation Performance and Terminal Electric Fields of Hollow Surge Arrester Housings for High-Altitude EMUs","author":"Jielong Zhang, Yitian Xu, Chengqian Wu, Yujian Ding, Mingli Wu","venue":"2026 2nd International Conference on Energy Internet and Electrical Engineering (EIEE)","volume":"","issue":"","pages":"","doi":"","url":"","brief":{"zh":"","en":""},"detail":{"zh":"","en":""},"status":"accepted","corresponding":"yes","note":{"zh":"已录用，待出版","en":"Accepted, awaiting publication"},"literalFrom":""},{"year":2025,"type":"poster","lang":"en","title":"Research on Altitude Correction Model and Engineering Selection of External Insulation for Surge Arresters in High Altitude EMUs","author":"Jielong Zhang, Yulin Chen, Chengqian Wu, Jihong Li, Mingli Wu","venue":"2025 UK-CHINA WORKSHOP \u0026 YESS PROGRAMME","volume":"","issue":"","pages":"","doi":"","url":"","brief":{"zh":"","en":""},"detail":{"zh":"","en":""},"note":{"zh":"海报交流已录用","en":"Accepted for poster presentation"},"status":"presentation","corresponding":"no","literalFrom":""},{"year":2022,"type":"abstract","lang":"en","title":"3-D Analytical Modeling of Asymmetric Axial-flux Hybrid Excited Electrodynamic Wheels","author":"Wei Qin, Yuhua Ma, Gang Lv, Jielong Zhang, Jiding Zhao","venue":"COMPUMAG 2021, Cancun","volume":"","issue":"","pages":"","doi":"","url":"","brief":{"zh":"","en":""},"detail":{"zh":"","en":""},"note":{"zh":"会议摘要 · PA-P2-11","en":"Conference abstract · PA-P2-11"},"status":"presentation","corresponding":"no","literalFrom":""}],"projects":[{"year":"2025.07","kind":{"zh":"项目负责人","en":"Project lead"},"title":{"zh":"高海拔车顶高压设备绝缘性能及优化研究","en":"Insulation performance and design of rooftop high-voltage equipment at high altitude"},"subtitle":{"zh":"动车组车顶外绝缘 · 海拔修正 · 结构优化","en":"Roof insulation on electric trains, altitude correction and structural design"},"body":{"zh":"我负责研究高海拔环境对动车组车顶高压设备外绝缘性能的影响，分析绝缘距离如何随海拔调整，并研究车顶设备的结构优化方案。","en":"I lead a study of how altitude affects the external insulation of high-voltage equipment on train roofs. We examine how insulation clearances should change with altitude and how to adapt equipment design."},"url":"https://doi.org/10.1109/TDEI.2026.3738752","link":{"zh":"相关研究 · IEEE TDEI","en":"Related paper in IEEE TDEI"},"group":"research","duration":"start"},{"year":"2025.07","kind":{"zh":"主研","en":"Core researcher"},"title":{"zh":"川藏高压部件高海拔试验项目","en":"High-altitude testing of high-voltage components in Sichuan and Tibet"},"subtitle":{"zh":"高海拔环境试验 · 性能分析","en":"High-altitude testing and performance analysis"},"body":{"zh":"我参与高压部件的高海拔试验，分析试验数据，评估部件在高海拔环境下的表现。","en":"I work on high-altitude tests of high-voltage components and analyse the resulting measurements to evaluate their performance."},"url":"","link":{"zh":"","en":""},"group":"research","duration":"start"},{"year":"2024.12","kind":{"zh":"参与","en":"Participant"},"title":{"zh":"列车运行黏着动态提升与接触网高效除冰技术","en":"Dynamic enhancement of train adhesion and efficient de-icing of overhead contact lines"},"subtitle":{"zh":"国家重点研发计划 · 接触网覆冰与除冰","en":"National Key R\u0026D Program of China · Catenary icing and de-icing"},"body":{"zh":"我参与项目中接触网覆冰与除冰相关的研究，关注接触线覆冰对弓网受流的影响。","en":"My work within the programme focuses on ice formation and removal on overhead contact lines, including how ice affects current collection."},"url":"","link":{"zh":"","en":""},"group":"research","duration":"start"},{"year":"2025.04–06","kind":{"zh":"主研","en":"Core researcher"},"title":{"zh":"绝缘结构高原起晕试验","en":"Corona inception tests on insulation structures at high altitude"},"subtitle":{"zh":"2025 年 4 月至 6 月 · 高原电气试验","en":"April to June 2025 · High-altitude electrical testing"},"body":{"zh":"在高原环境下参与绝缘结构的起晕试验，考察绝缘结构开始出现电晕放电时的条件。","en":"I took part in high-altitude tests to examine the conditions under which corona discharge first appears on insulation structures."},"url":"","link":{"zh":"","en":""},"group":"research","duration":"range"},{"year":"2024.04","kind":{"zh":"参与","en":"Participant"},"title":{"zh":"空气间隙和外绝缘海拔修正标准体系差异化分析研究","en":"Comparing altitude correction standards for air gaps and external insulation"},"subtitle":{"zh":"空气间隙 · 外绝缘 · 标准对比","en":"Air clearances and external insulation standards"},"body":{"zh":"我参与梳理不同标准对海拔修正的规定，比较其中涉及空气间隙和外绝缘的处理方法。","en":"I compare how different standards account for altitude when specifying air clearances and external insulation."},"url":"","link":{"zh":"","en":""},"group":"research","duration":"start"},{"year":"2021.06","kind":{"zh":"参与","en":"Participant"},"title":{"zh":"轨道交通“网-源-储-车”协同供能技术","en":"Coordinating the grid, generation, energy storage and trains in railway power systems"},"subtitle":{"zh":"牵引供电 · 能源协同","en":"Traction power and energy coordination"},"body":{"zh":"我参与轨道交通供能系统研究，关注电网、发电设施和储能装置如何与列车的用电需求相配合。","en":"I contribute to research on how the grid, local generation and storage can work together to meet train power demand."},"url":"","link":{"zh":"","en":""},"group":"research","duration":"start"},{"year":"2025.06","kind":{"zh":"参与","en":"Participant"},"title":{"zh":"金腾 750 kV 变电站电磁暂态计算项目","en":"Electromagnetic transient analysis of the Jinteng 750 kV substation"},"subtitle":{"zh":"超高压变电站 · 电磁暂态分析","en":"Extra-high-voltage substations and electromagnetic transients"},"body":{"zh":"我参与金腾 750 kV 变电站的电磁暂态计算，分析变电站电气量在暂态过程中的变化。","en":"I contribute to electromagnetic transient calculations for the Jinteng 750 kV substation, examining how electrical quantities change during transients."},"url":"","link":{"zh":"","en":""},"group":"research","duration":"start"},{"year":"2026","kind":{"zh":"团队竞赛项目","en":"Team competition"},"title":{"zh":"复杂环境下动车组高压箱放电风险建模仿真与智能抑制","en":"Modelling and mitigating discharge risks in high-voltage enclosures on electric trains"},"subtitle":{"zh":"第六届全国大学生高电压与等离子体科技创新竞赛 · 全国二等奖","en":"National second prize, 6th National Collegiate High Voltage and Plasma Science and Technology Innovation Competition"},"body":{"zh":"动车组高压箱里，带电部件与金属外壳之间的空间有限。团队围绕复杂环境下的放电风险，研究怎样通过建模和仿真识别容易发生放电的区域，并探索抑制措施。","en":"Live components sit close to the metal enclosure in a train’s high-voltage box. Our team studied how modelling and simulation could locate regions prone to discharge under varying environmental conditions and guide mitigation."},"link":{"zh":"北京交通大学电气工程学院报道","en":"School of Electrical Engineering report (Chinese)"},"url":"https://ee.bjtu.edu.cn/xwdt/7e6433d998b54e52a254dafe9f89722e.htm","group":"award","duration":"year"}]}</script>
 <noscript><style>.masthead,.intro,main>section:not(#home),footer,.panorama,.explore-train{display:none}.hero-inner{display:block;padding:3rem 0}.hero-inner p{margin:1em 0}.hero-inner h2{margin-top:1.4em}</style></noscript></head>
@@ -1181,6 +1311,7 @@ dialog:not(.cinema) { border-radius:21px; }
       </div>
     </section>
     <section id="research" class="block" aria-labelledby="research-heading">
+      <div class="gallery-stage">
       <div class="layout section-top research-title">
         <h2 id="research-heading" data-label="research">研究方向</h2>
         <p class="intro-copy" id="intro-copy"></p>
@@ -1189,24 +1320,33 @@ dialog:not(.cinema) { border-radius:21px; }
       <div class="layout gallery-control">
         <div id="gallery-route" role="group" aria-labelledby="research-heading"></div>
         <div class="arrows">
+          <a class="next-section" href="#structure"><span data-label="goModel">看弓网结构</span><span data-icon="down"></span></a>
           <button class="arrow-btn" id="prev-slide" type="button" aria-label="上一个方向" data-icon="left"></button>
           <button class="arrow-btn" id="next-slide" type="button" aria-label="下一个方向" data-icon="chevron"></button>
         </div>
       </div>
+      </div>
     </section>
     <section id="structure" class="lab" aria-labelledby="model-title">
+      <div class="lab-stage">
+      <div class="scene-progress" aria-hidden="true"><span></span></div>
       <div class="lab-layout layout">
         <div class="lab-copy">
           <p class="lab-label" data-label="focusTitle">受电弓 · 三维结构</p>
-          <h2 id="model-title"></h2>
-          <p id="model-description"></p>
-          <button class="more light-cta" data-demo type="button"><span data-icon="play"></span><span data-label="train"></span></button>
+          <div class="model-story">
+            <h2 id="model-title"></h2>
+            <p id="model-description"></p>
+          </div>
+          <div class="lab-links">
+            <button class="more light-cta" data-demo type="button"><span data-icon="play"></span><span data-label="train"></span></button>
+            <a class="next-section" href="#publications"><span data-label="skipToPapers">跳到论文</span><span data-icon="down"></span></a>
+          </div>
         </div>
         <div class="model-view">
           <div id="viewport">
             <canvas id="rig" width="900" height="740" tabindex="0" aria-describedby="model-description"></canvas>
             <svg id="survey" aria-hidden="true"></svg>
-            <span id="model-instruction"><span data-icon="orbit"></span><span data-label="drag"></span></span>
+            <span id="model-instruction"><span data-icon="orbit"></span><span class="scroll-hint" data-label="scrollView">滚动切换视角</span><span data-label="drag"></span></span>
           </div>
           <div class="pose-bar" id="poses" role="group" aria-labelledby="model-title">
             <button type="button" data-pose="perspective" data-label="perspective" aria-pressed="true">全景</button>
@@ -1220,6 +1360,7 @@ dialog:not(.cinema) { border-radius:21px; }
           </div>
         </div>
         <small class="lab-credit" data-label="notice">结构示意 · 非实测数据</small>
+      </div>
       </div>
     </section>
     <section id="publications" class="tint block" aria-labelledby="papers-heading">
@@ -2062,17 +2203,58 @@ function mountRailImage(key,src){
   };
 })();
 
+/* Scroll position is the only time variable. One pose for either direction of travel. */
+(() => {
+  const clamp=t=>Math.min(1,Math.max(0,t));
+  const ease=(p,a,b)=>{const x=clamp((p-a)/(b-a));return x*x*(3-2*x);};
+  const presets={
+    perspective:[-.75,.29,0],
+    plan:[0,Math.PI/2,0],
+    detail:[.79,.85,1]
+  };
+  const stops={perspective:0,plan:.5,detail:1};
+  const mix=(a,b,t)=>a.map((v,i)=>t===1?b[i]:v+(b[i]-v)*t);
+  function slide(p){
+    return ease(p,.022,.397)+ease(p,.60,.965);
+  }
+  function orbit(p){
+    const a=ease(p,.012,.405),b=ease(p,.586,.965);
+    const point=b?mix(presets.plan,presets.detail,b):mix(presets.perspective,presets.plan,a);
+    // Sweep gently across the train before swinging in over the second contact.
+    point[0]-=.27*4*a*(1-a);
+    point[0]+=.19*4*b*(1-b);
+    const label=a<.56?'perspective':b<.44?'plan':'detail';
+    return {point,label};
+  }
+  function camera(width,height,pose,theta,elev,focus){
+    const G=window.RailGeometry;
+    // In a close-up the camera lowers slightly with the head so the opening air gap stays visible.
+    // At the top view focus is zero and the camera is exactly normal to the roof.
+    const tilt=elev-.49*focus*pose.gap*Math.max(0,Math.sin(elev*2));
+    const s=Math.sin(theta),c=Math.cos(theta),se=Math.sin(tilt),ce=Math.cos(tilt);
+    const eye=[s*ce,se,c*ce],across=[c,0,-s],up=G.cross(eye,across);
+    const y=pose.y+pose.gap/2;
+    // As the camera rises, the far horn and the front insulators extend beyond
+    // the silhouette of either preset. Give the whole bow room during the orbit.
+    const turn=clamp((elev-.29)/(Math.PI/2-.29));
+    const room=4*turn*(1-turn);
+    const full=G.add([0,1.19,0],G.scale(up,.15*turn*room));
+    const center=G.mix(full,[.58,y-.06,0],focus);
+    const viewHeight=(1-focus)*(3.09-.45*turn+.532*room)+focus*(1.13+1.09*pose.gap);
+    const viewWidth=(1-focus)*3.12+focus*(1.33+.55*pose.gap);
+    return {across,up,eye,target:center,height:Math.max(viewHeight,viewWidth/Math.max(.2,width/height))};
+  }
+  window.RailPath={clamp,ease,slide,orbit,presets,stops,camera};
+})();
+
 (() => {
   'use strict';
   const $=id=>document.getElementById(id);
   const G=window.RailGeometry;
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
   const fit=(x,min,max)=>Math.max(min,Math.min(max,x));
-  const perspectives={
-    perspective:[-.75,.29,0],
-    plan:[0,Math.PI/2,0],
-    detail:[-.79,.85,1]
-  };
+  const path=window.RailPath,perspectives=path.presets;
+  let freeOrbit=null,lastPhase=0,scrubbing=false,transition=null;
   const copy={
     perspective:[
       ['从车顶，到接触线。','From roof to wire.'],
@@ -2090,18 +2272,6 @@ function mountRailImage(key,src){
   const geometry=G.create();
   let current='perspective',theta=perspectives.perspective[0],elev=perspectives.perspective[1],focus=0;
   let language,word,view,mesh,h=1,drawReq=0,interacted=false,first=true,longMove=null,liftMove=null,drag=null,savedScene='';
-  function camera(width,height,pose){
-    // In a close-up the camera lowers slightly with the head so the opening air gap stays visible.
-    // At the top view focus is zero and the camera is exactly normal to the roof.
-    const tilt=elev-.49*focus*pose.gap*Math.max(0,Math.sin(elev*2));
-    const s=Math.sin(theta),c=Math.cos(theta),se=Math.sin(tilt),ce=Math.cos(tilt);
-    const eye=[s*ce,se,c*ce],across=[c,0,-s],up=G.cross(eye,across);
-    const y=pose.y+pose.gap/2;
-    const center=G.mix([0,1.19,0],[.58,y-.06,0],focus);
-    const viewHeight=(1-focus)*(2.96-.32*se)+focus*(1.13+1.09*pose.gap);
-    const viewWidth=(1-focus)*3.12+focus*(1.33+.55*pose.gap);
-    return {across,up,eye,target:center,height:Math.max(viewHeight,viewWidth/Math.max(.2,width/height))};
-  }
   function overlay(cam,w,height,pose){
     const svg=$('survey'), pin=current==='plan'&&elev>1.57&&Math.abs(theta)<.0001&&!longMove;
     const key=[pin,language,w,height].join('/');
@@ -2143,12 +2313,12 @@ function mountRailImage(key,src){
     const canvas=view.canvas;
     const w=canvas.clientWidth,height=canvas.clientHeight;
     if(!w||!height) return;
-    const busy=drag||liftMove||longMove;
+    const busy=drag||liftMove||longMove||scrubbing;
     const pixelRatio=view.hardware?Math.min(2,Math.max(1.4,devicePixelRatio||1)):busy?.96:Math.min(1.95,1850/w);
     const a=Math.round(w*pixelRatio),b=Math.round(height*pixelRatio);
     if(a!==canvas.width||b!==canvas.height){canvas.width=a;canvas.height=b;}
     if(!mesh||mesh.position!==h){mesh=geometry.build(h);mesh.position=h;}
-    const cam=camera(w,height,mesh.pose);
+    const cam=path.camera(w,height,mesh.pose,theta,elev,focus);
     view.draw(mesh,cam,a,b);overlay(cam,w,height,mesh.pose);
     if(liftMove||longMove) schedule();
   }
@@ -2177,9 +2347,46 @@ function mountRailImage(key,src){
     else liftMove={start:performance.now(),from:h,to:target,ms:Math.max(350,Math.abs(h-target)*1260)};
     reflectHeight();schedule();
   }
+  function follow(phase,active,instant=false){
+    const delta=phase-lastPhase;
+    if(!instant&&Math.abs(delta)<1e-7&&active===scrubbing)return;
+    if(drag&&!instant)return;
+    lastPhase=phase;scrubbing=active;longMove=null;
+    const {point,label}=path.orbit(phase);
+    if(instant)freeOrbit=null;
+    let target=point;
+    if(freeOrbit){
+      const d=Math.abs(phase-freeOrbit.at),step=path.ease(d,.002,.145);
+      if(step===0){if(!active)schedule();return;}
+      if(step>=1)freeOrbit=null;
+      else{
+        const offset=freeOrbit.point.slice();
+        offset[0]=point[0]+Math.atan2(Math.sin(offset[0]-point[0]),Math.cos(offset[0]-point[0]));
+        target=G.mix(offset,point,step);
+      }
+    }
+    [theta,elev,focus]=target;
+    if(view&&phase>.02&&!interacted&&liftMove)lift(1,true);
+    if(current!==label){
+      current=label;text();
+      const region=document.querySelector('.model-story');
+      transition?.cancel();
+      if(!instant&&!reduced.matches&&region.animate){
+        transition=region.animate([{opacity:.08,transform:`translateY(${delta>=0?11:-11}px)`},{opacity:1,transform:'translateY(0)'}],
+          {duration:310,easing:'cubic-bezier(.18,.7,.23,1)'});
+      }
+    }
+    if(instant)transition?.cancel();
+    schedule();
+  }
+  function clearDrag(){
+    freeOrbit=null;longMove=null;drag=null;scrubbing=false;
+    $('rig').classList.remove('turning');
+  }
   function pose(key,instant=false){
     if(!perspectives[key])return;
-    init();interacted=true;current=key;
+    clearDrag();init();interacted=true;current=key;
+    lastPhase=path.stops[key];
     const next=perspectives[key];
     const normalized=Math.atan2(Math.sin(theta),Math.cos(theta));
     if(instant||reduced.matches){longMove=null;[theta,elev,focus]=next;}
@@ -2190,6 +2397,7 @@ function mountRailImage(key,src){
   function rotate(azimuth,altitude){
     longMove=null;interacted=true;
     theta=azimuth;elev=fit(altitude,-.09,Math.PI/2);
+    freeOrbit={at:lastPhase,point:[theta,elev,focus]};
     if(current==='plan'){current='perspective';text();}
     $('model-instruction').classList.add('used');schedule();
   }
@@ -2215,7 +2423,7 @@ function mountRailImage(key,src){
     canvas.onkeydown=e=>{
       const delta={ArrowLeft:[-.13,0],ArrowRight:[.13,0],ArrowDown:[0,-.1],ArrowUp:[0,.1]}[e.key];
       if(delta){e.preventDefault();rotate(theta+delta[0],elev+delta[1]);}
-      if(e.key==='Home'){e.preventDefault();pose('perspective');}
+      if(e.key==='Home'){e.preventDefault();window.RailStudio.pose('perspective');}
     };
     canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();});
     canvas.addEventListener('webglcontextrestored',()=>{view=window.railRenderer(canvas);schedule();});
@@ -2226,15 +2434,15 @@ function mountRailImage(key,src){
     word=next;language=lang;
     if(first){
       first=false;
-      for(const b of document.querySelectorAll('[data-pose]'))b.onclick=()=>pose(b.dataset.pose);
+      for(const b of document.querySelectorAll('[data-pose]'))b.onclick=()=>window.RailStudio.pose(b.dataset.pose);
       $('raise').onclick=()=>{init();interacted=true;lift((liftMove?liftMove.to:h)>=.5?0:1);};
-      $('reset').onclick=()=>{pose('perspective');lift(1);$('model-instruction').classList.remove('used');};
+      $('reset').onclick=()=>{window.RailStudio.pose('perspective');lift(1);$('model-instruction').classList.remove('used');};
       $('height-control').oninput=e=>{init();interacted=true;lift(Number(e.target.value)/100,true);};
       if('IntersectionObserver' in window){
         const io=new IntersectionObserver(entries=>{
           for(const e of entries)if(e.isIntersecting){
             init();
-            if(!interacted&&!reduced.matches){h=.22;lift(1);}
+            if(!interacted&&!reduced.matches&&lastPhase<.008){h=.22;lift(1);}
             io.disconnect();
           }
         },{threshold:.17});
@@ -2243,27 +2451,143 @@ function mountRailImage(key,src){
     }
     text();
   }
-  window.PantographView={sync,pose};
+  window.PantographView={sync,pose,follow,detach:clearDrag,prepare(raise){
+    clearDrag();init();interacted=true;
+    if(raise)lift(1);
+  }};
 })();
 
 (() => {
   'use strict';
-  let start=true,selected=0;
-  const $=id=>document.getElementById(id);
-  const motion=matchMedia('(prefers-reduced-motion: reduce)');
-  const slides=()=>[...$('topics').children];
-  function mark(i){
+  const $=id=>document.getElementById(id),path=window.RailPath,model=window.PantographView;
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const rail=$('topics'),research=$('research'),lab=$('structure');
+  const galleryStage=research.querySelector('.gallery-stage'),labStage=lab.querySelector('.lab-stage');
+  const progress=lab.querySelector('.scene-progress span');
+  const header=document.querySelector('.masthead');
+  const chapters=[
+    {section:research,stage:galleryStage,enabled:false,value:0},
+    {section:lab,stage:labStage,enabled:false,value:0}
+  ];
+  const [gallery,scene]=chapters;
+  let first=true,selected=0,centres=[],frame=0,previous=0,layoutChanged=true;
+  const slides=()=>[...rail.children];
+  const rect=e=>e.getBoundingClientRect();
+  const inPage=(part,bar)=>{
+    const box=rect(part.section),height=rect(part.stage).height;
+    return {distance:Math.max(0,box.height-height),origin:scrollY+box.top-bar};
+  };
+  function mark(i,force=false){
+    if(selected===i&&!force)return;
     selected=i;
     [...$('gallery-route').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
     $('prev-slide').disabled=i===0;
-    $('next-slide').disabled=i===slides().length-1;
+    $('next-slide').disabled=i===rail.children.length-1;
   }
-  function seek(i,quick=false){
-    const frame=$('topics'),target=slides()[i];
-    if(!target)return;
-    const d=target.getBoundingClientRect(),w=frame.getBoundingClientRect();
-    frame.scrollBy({left:d.left+d.width/2-w.left-w.width/2,behavior:quick||motion.matches?'instant':'smooth'});
-    mark(i);
+  function positionGallery(p,force=false){
+    if(!gallery.enabled||centres.length<2)return;
+    const location=path.slide(p)*(centres.length-1)/2;
+    const left=Math.floor(location),right=Math.min(centres.length-1,left+1);
+    const shift=centres[left]+(centres[right]-centres[left])*(location-left);
+    if(force||Math.abs(rail.scrollLeft-shift)>.45)rail.scrollLeft=shift;
+    slides().forEach((card,i)=>{
+      const distance=Math.abs(location-i);
+      card.style.setProperty('--caption',(1-path.ease(distance,.4,.82)).toFixed(3));
+      card.style.setProperty('--art',(1-.18*path.ease(distance,.42,.97)).toFixed(3));
+    });
+    mark(Math.round(location),force);
+  }
+  function positionScene(p,moving,force){
+    progress.style.transform=`scaleX(${p.toFixed(5)})`;
+    model.follow(p,moving,force);
+  }
+  function measure(){
+    const ok=!reduce.matches&&CSS.supports('position','sticky');
+    const landscape=matchMedia('(min-width:821px)').matches;
+    const sweep=ok&&landscape&&innerHeight>=545&&rail.children.length===3;
+    const guide=ok&&innerHeight>=(landscape?529:innerWidth>700?782:innerWidth<355?725:681);
+    research.classList.toggle('sweep',sweep);
+    lab.classList.toggle('guided',guide);
+    if(sweep){
+      const t=rect(rail);
+      centres=slides().map(s=>{
+        const r=rect(s);return rail.scrollLeft+(r.left+r.width/2-t.left-t.width/2);
+      });
+      if(t.height<260)research.classList.remove('sweep');
+    }
+    if(guide&&rect(lab.querySelector('.lab-layout')).height>rect(labStage).height-1)lab.classList.remove('guided');
+    const nextGallery=research.classList.contains('sweep'),nextScene=lab.classList.contains('guided');
+    if(!nextGallery){
+      rail.scrollLeft=0;centres=[];mark(0,true);
+    }
+    if(!nextScene&&scene.enabled)model.detach();
+    if(scene.enabled!==nextScene)scene.redraw=true;
+    gallery.enabled=nextGallery;scene.enabled=nextScene;
+    gallery.redraw=nextGallery;
+    layoutChanged=false;
+  }
+  function paint(now){
+    frame=0;
+    if(layoutChanged)measure();
+    const bar=header.offsetHeight;
+    header.classList.toggle('scrolled',scrollY>12);
+    // Read the section geometry together. All writes happen after these reads.
+    const metrics=chapters.map(part=>part.enabled?inPage(part,bar):null);
+    const dt=Math.max(8,Math.min(42,now-previous||16));
+    previous=now;
+    let more=false;
+    chapters.forEach((part,index)=>{
+      const m=metrics[index];
+      if(!m||m.distance<1)return;
+      const raw=(scrollY-m.origin)/m.distance;
+      let desired=path.clamp(raw);
+      for(const stop of [0,.5,1])if(Math.abs(desired-stop)*m.distance<1.2)desired=stop;
+      const delta=desired-part.value;
+      const quick=part.redraw||Math.abs(delta)>.42||raw<-.06||raw>1.06;
+      const moving=!quick&&Math.abs(delta)>.00048;
+      const p=moving?part.value+delta*(1-Math.exp(-dt/42)):desired;
+      const refresh=!!part.redraw;
+      const changed=refresh||part.value!==p||part.moving!==moving;
+      part.value=p;part.redraw=false;part.moving=moving;
+      if(changed){
+        if(index===0)positionGallery(p,refresh);
+        else positionScene(p,moving,refresh);
+      }
+      more=more||moving;
+    });
+    if(more)schedule();
+  }
+  function schedule(){if(!frame)frame=requestAnimationFrame(paint);}
+  function resize(){layoutChanged=true;schedule();}
+  function go(part,p,instant=false){
+    const {distance,origin}=inPage(part,header.offsetHeight);
+    const now=instant||reduce.matches;
+    scrollTo({top:Math.max(0,origin+distance*p),behavior:now?'instant':'smooth'});
+    if(now){
+      part.value=p;part.moving=false;part.redraw=false;
+      if(part===gallery)positionGallery(p,true);
+      else positionScene(p,false,true);
+    }
+    schedule();
+  }
+  function seek(i,instant=false){
+    if(!gallery.enabled||i<0||i>=rail.children.length)return;
+    go(gallery,i/(rail.children.length-1),instant);
+  }
+  function pose(key,instant=false){
+    if(!Object.hasOwn(path.stops,key))return;
+    if(layoutChanged)measure();
+    if(scene.enabled){
+      model.prepare(key!=='perspective'||instant);
+      scene.redraw=true;
+      go(scene,path.stops[key],instant);
+    }else{
+      model.pose(key,instant);
+      const y=rect(lab);
+      if(instant||(y.height<=innerHeight-header.offsetHeight+3&&(y.top<header.offsetHeight-15||y.bottom>innerHeight+16))){
+        lab.scrollIntoView({block:'start',behavior:instant||reduce.matches?'instant':'smooth'});
+      }
+    }
   }
   function sync(api){
     const {topics,word,local}=api;
@@ -2275,43 +2599,37 @@ function mountRailImage(key,src){
     });
     $('prev-slide').setAttribute('aria-label',word('prev'));
     $('next-slide').setAttribute('aria-label',word('next'));
-    requestAnimationFrame(()=>seek(selected,true));
-    if(start){
-      start=false;
+    mark(selected,true);
+    if(first){
+      first=false;
       $('prev-slide').onclick=()=>seek(selected-1);
       $('next-slide').onclick=()=>seek(selected+1);
-      const gallery=$('topics');
-      let cache=0;
-      gallery.addEventListener('scroll',()=>{
-        if(cache)return;
-        cache=requestAnimationFrame(()=>{
-          cache=0;
-          const d=gallery.getBoundingClientRect(),x=d.left+d.width/2;
-          const deltas=slides().map(s=>{const r=s.getBoundingClientRect();return Math.abs((r.left+r.right)/2-x);});
-          mark(deltas.indexOf(Math.min(...deltas)));
-        });
-      },{passive:true});
-      gallery.onfocusin=e=>{
-        if(!e.target.matches(':focus-visible'))return;
+      rail.onfocusin=e=>{
+        if(!gallery.enabled||!e.target.matches(':focus-visible'))return;
         const i=slides().indexOf(e.target.closest('article'));
-        if(i>=0)seek(i,true);
+        if(i>=0&&i!==selected)seek(i,true);
       };
-      gallery.onkeydown=e=>{
-        const direction=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
-        const next=selected+direction,item=slides()[next];
-        if(direction&&item){e.preventDefault();item.querySelector('button').focus({preventScroll:true});seek(next);}
+      rail.onkeydown=e=>{
+        if(!gallery.enabled)return;
+        const dir=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;
+        const next=selected+dir,item=slides()[next];
+        if(dir&&item){
+          e.preventDefault();item.querySelector('button').focus({preventScroll:true});seek(next,true);
+        }
       };
-      window.addEventListener('resize',()=>seek(selected,true),{passive:true});
-      const header=document.querySelector('.masthead');
-      const update=()=>header.classList.toggle('scrolled',scrollY>12);
-      addEventListener('scroll',update,{passive:true});update();
+      addEventListener('resize',resize,{passive:true});
+      addEventListener('scroll',schedule,{passive:true});
+      addEventListener('pageshow',resize);
+      reduce.addEventListener?.('change',resize);
+      document.fonts?.ready.then(resize);
       const art=document.querySelector('.panorama');
       const reveal=()=>{if(art.naturalWidth>100)art.classList.add('loaded');};
       art.addEventListener('load',reveal);reveal();
     }
-    window.PantographView.sync(api);
+    model.sync(api);
+    measure();schedule();
   }
-  window.RailStudio={sync,pose:(...args)=>window.PantographView.pose(...args)};
+  window.RailStudio={sync,pose};
 })();
 
 (() => {
@@ -2359,6 +2677,7 @@ function mountRailImage(key,src){
     lead:['高速列车，','How do high-speed trains '],hook:['如何持续取电？','stay powered?'],
     structure:['弓网结构','Pantograph'],focusTitle:['受电弓 · 三维结构','The pantograph in 3D'],
     drag:['拖动旋转','Drag to rotate'],perspective:['全景','Overview'],plan:['俯视','Top view'],detail:['接触点','Contact'],
+    goModel:['看弓网结构','Explore in 3D'],skipToPapers:['跳到论文','Skip to papers'],scrollView:['滚动切换视角','Scroll to explore'],
     reset:['复位','Reset'],height:['升弓高度','Pantograph height'],raise:['升弓','Raise'],lower:['降弓','Lower'],
     model:['受电弓与接触线三维示意，用方向键旋转','3D pantograph and contact wire. Use the arrow keys to rotate.'],
     notice:['交互式结构示意，尺寸与间隙不按实物比例。','Interactive illustration. Dimensions and gaps are not to scale.'],
@@ -2398,6 +2717,11 @@ function mountRailImage(key,src){
   const local = value => typeof value === 'string' ? value : value?.[lang] || value?.zh || value?.en || '';
   const esc = v => String(v ?? '').replace(/[&<>"']/g,c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const L = obj => esc(local(obj));
+  function topicHeadline(topic) {
+    const line=local(topic.teaser)||local(topic.question);
+    const parts=lang==='zh'&&line.match(/^([^，]{1,9}，)(.{1,9})$/u);
+    return parts?esc(parts[1])+'<br>'+esc(parts[2]):esc(line);
+  }
   function webUrl(input) {
     try {
       const u = new URL(input);
@@ -2461,7 +2785,7 @@ function mountRailImage(key,src){
     $('topics').innerHTML = topics.map((topic,i) => `<article class="feature-${esc(topic.image)}">
       <button type="button" class="topic" data-topic="${i}" aria-haspopup="dialog">${art(topic)}
         <span class="feature-caption"><span class="topic-name">${L(topic.title)}</span>
-        <span class="topic-copy">${local(topic.teaser)?L(topic.teaser):L(topic.question)}</span></span>
+        <span class="topic-copy">${topicHeadline(topic)}</span></span>
         <span class="feature-more">${icon('plus')}</span>
       </button>
     </article>`).join('');
@@ -2786,7 +3110,6 @@ function mountRailImage(key,src){
     if(reader.open) reader.close();
     window.RailStudio.pose('plan',true);
     rememberSection('plan');
-    $('structure').scrollIntoView({block:'start',behavior:'instant'});
     $('poses').querySelector('[data-pose=plan]').focus({preventScroll:true});
   }
   $('toggle').onclick=()=>menu(!$('nav').classList.contains('open'));
@@ -2808,10 +3131,6 @@ function mountRailImage(key,src){
     }
     if(btn.dataset.pose||btn.id==='reset'){
       rememberSection(({perspective:'structure',plan:'plan',detail:'contact'})[btn.dataset.pose]||'structure');
-      const part=$('structure'),r=part.getBoundingClientRect(),bar=document.querySelector('.masthead').offsetHeight;
-      if(r.height<=innerHeight-bar+2&&(r.top<bar-16||r.bottom>innerHeight+16)){
-        part.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
-      }
     }
     if (type) { paperType=type; renderPapers(); }
     if (topic!==undefined) topicPanel(+topic);
@@ -2837,12 +3156,10 @@ function mountRailImage(key,src){
     if (location.hash==='#demo'||location.hash==='#arc') {demo(location.hash.slice(1));return;}
     if (location.hash==='#plan'||location.hash==='#contact') {
       window.RailStudio.pose(location.hash==='#plan'?'plan':'detail',true);
-      $('structure').scrollIntoView({block:'start',behavior:'instant'});return;
+      return;
     }
     const key=location.hash.slice(1);
-    if(key==='structure'&&document.querySelector('[data-pose=perspective]').getAttribute('aria-pressed')!=='true'){
-      window.RailStudio.pose('perspective',true);
-    }
+    if(key==='structure'&&!$('structure').classList.contains('guided')) window.PantographView.pose('perspective',true);
     if(key==='publications'&&paperGroup!==groups[0])switchGroup(groups[0]);
     const group=({accepted:'accepted',presentations:'presentation',published:'published'})[key];
     if(groups.includes(group)){
@@ -2869,6 +3186,23 @@ function mountRailImage(key,src){
       try { history.replaceState(null,'',location.pathname+location.search); } catch { /* file preview */ }
     }
   });
+  // On a reload, earlier builds may have left an absolute scroll offset that
+  // no longer matches the shared section. Leave browser back/forward alone.
+  const entry=location.hash;
+  if(/^#(research|structure|plan|contact|publications|accepted|published|presentations|projects|about)$/.test(entry)
+      &&performance.getEntriesByType?.('navigation')[0]?.type==='reload'){
+    let touched=false;
+    const userInput=()=>{touched=true;};
+    const events=['pointerdown','keydown','touchstart','wheel'];
+    for(const name of events)addEventListener(name,userInput,{passive:true});
+    addEventListener('pageshow',()=>requestAnimationFrame(()=>{
+      for(const name of events)removeEventListener(name,userInput);
+      if(touched||entry!==location.hash)return;
+      const target=$(entry.slice(1));
+      if(target)target.scrollIntoView({block:'start',behavior:'instant'});
+      else hashEntry();
+    }),{once:true});
+  }
   setLanguage(); hashEntry(); refresh();
 })();
 
